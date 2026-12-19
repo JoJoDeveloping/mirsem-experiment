@@ -10,11 +10,11 @@ One has to specify what each MIR instruction is supposed to be doing.
 Then, this can be used as the foundation for proofs that Rust programs have one's desired properties.
 
 Rust already has several projects that try to define its semantics. We call these our "ground truths." These include:
-* the Rust reference / FLS. This is an English document which aims to fully describe the semantics. But it is not always as precise as is needed, especially around the semantics of unsafe code, and being written in English means it needs to be interpreted properly. (A process known as "rules-lawyering.")
-* Miri. Miri is an interpreter for Rust (for MIR). It defines semantics for Rust MIR "by interpretation." Miri is quite complete, and used in practice, but is written with performance and modularity in mind, which makes it hard to "extract" the formal semantics out of its interpreter.
-* MiniRust. MiniRust is, in some sense, a "mini" version of Miri. It also defines the semantics of Rust through interpretation, but it is intended to be easy to read and understand, and not optimized for performance. It is also written in a very limited subset of Rust, which makes it very close to a mathematical definition. But MiniRust does not (yet) support all Rust features, lagging behind Miri.
-* "what `rustc` actually does." Of course, we can look at how Rust code is compiled to understand what it means. But in particular for unsafe code, looking at what the compiler does is not sufficient, as the compiler can erase UB during its compilation.
-* Ongoing discussions, like in the Rust Zulip and the GitHub issue trackers. These are often useful for understanding the intended semantics of particularly gnarly cases, but the discussions are often still ongoing. And there are many more open questions that are not yet being discussed.
+* [the Rust reference](https://doc.rust-lang.org/reference/) / [FLS](https://rust-lang.github.io/fls/). This is an English document which aims to fully describe the semantics. But it is not always as precise as is needed, especially around the semantics of unsafe code, and being written in English means it needs to be interpreted properly. (A process known as "rules-lawyering.")
+* [Miri](https://github.com/rust-lang/miri). Miri is an interpreter for Rust (for MIR). It defines semantics for Rust MIR "by interpretation." Miri is quite complete, and used in practice, but is written with performance and modularity in mind, which makes it hard to "extract" the formal semantics out of its interpreter.
+* [MiniRust](https://github.com/minirust/minirust). MiniRust is, in some sense, a "mini" version of Miri. It also defines the semantics of Rust through interpretation, but it is intended to be easy to read and understand, and not optimized for performance. It is also written in a very limited subset of Rust, which makes it very close to a mathematical definition. But MiniRust does not (yet) support all Rust features, lagging behind Miri.
+* "what [`rustc`](https://github.com/rust-lang/rust/) actually does." Of course, we can look at how Rust code is compiled to understand what it means. But in particular for unsafe code, looking at what the compiler does is not sufficient, as the compiler can erase UB during its compilation.
+* Ongoing discussions, like in the [Rust Zulip](https://rust-lang.zulipchat.com/#narrow/channel/136281-t-opsem) and the GitHub [issue trackers](https://github.com/rust-lang/unsafe-code-guidelines/issues/). These are often useful for understanding the intended semantics of particularly gnarly cases, but the discussions are often still ongoing. And there are many more open questions that are not yet being discussed.
 
 This leads to the current situation where anyone wishing to do formal verification of Rust needs to first put in a lot of labor to have a semantics, before they can prove their program correct against it. It is necessary to analyze the ground truths mentioned above, and to make decisions where these disagree or are imprecise.
 
@@ -25,10 +25,10 @@ This project aims to help here, by providing a space where we can build such a s
 The primary goal of this repository is to develop a Lean artifact that captures the current best understanding of what Rust's semantics are. We choose to target Lean for now since it is quickly showing to be the dominant theorem prover for both mathematics and also program verification.
 
 We want our Lean artifact / semantics to
-* cover a large enough subset of Rust to allow the verification of real-world programs out there,
-* provide a ready-to-use "import pipeline" with which a Rust program can be imported into Lean,
-* be human-readable and human-*auditable*. Eventually, we want it to be human-*audited*, but this can happen over time,
-* cite its sources, and document how conflicts between different ground truths were resolved, if applicable,
+* cover a large enough subset of Rust to allow the verification of real-world programs out there.
+* provide a ready-to-use "import pipeline" with which a Rust program can be imported into Lean.
+* be human-readable and human-*auditable*. Eventually, we want it to be human-*audited*, but this can happen over time.
+* cite its sources, and document how conflicts between different ground truths were resolved, if applicable.
 * be the *current best understanding* of what Rust's semantics are, and we intend that code proven correct under our semantics is not miscompiled by `rustc` (bugs in `rustc` notwithstanding).
 
 Note that we do **not**:
@@ -46,7 +46,7 @@ Our LLM policy is therefore very permissive. AI use is **allowed**, subject to t
   + Artifacts falling under this policy include this `README.md`, discussions on Zulip or other discussion boards, as well as GitHub issue and pull request discussions.
   + This also includes comments in code, in particular the comments which explain how conflicting ground truths are resolved. Since AI can make mistakes, especially around citing its sources properly, it is particularly important that these are clearly marked, so that they can be reviewed accordingly.
   + The policy is interpreted rather permissively. The following example PR description is **permitted** under the policy:
-    > The following PR adds the semantics for feature XYZ, lightly reviewed. For more information, see the following AI-generated comments:
+    > The following PR adds the semantics for feature XYZ, lightly reviewed. For more information, see the following AI-generated info:
     > 
     > :robot: [...]
     
