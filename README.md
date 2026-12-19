@@ -38,12 +38,12 @@ Note that we do **not**:
 
 ## LLM Policy
 
-We expect that AI tools will play a large role in the future of program verification, since they are able to write complex correctness proofs for large programs, much faster than humans could, and that such proofs don't have to be trusted (as proof checkers handle that for us). We also expect AI tools to be involved in the creation of this artifact. But our artifact requires some extra care, since the semantics serve as the foundation for all proofs built on top of it. 
+We expect that AI tools will play a large role in the future of program verification, since they are able to write complex correctness proofs for large programs, much faster than humans could, and that such proofs don't have to be trusted (as proof checkers handle that for us). We also expect AI tools to be involved in the creation of this artifact. But our artifact requires some extra care, since the semantics serve as the foundation for all proofs built on top of it.
 
-Our LLM policy is therefore very permissive. AI use is **allowed**, subject to the following restrictions:
+To allow for rapid prototyping, and as part of this experiment, our LLM policy is very permissive. AI use is **allowed**, subject to the following restrictions:
 
 * Artifacts primarily intended for human consumption **must be human-written**. When LLM text is included in them, it must be properly marked, usually by starting with a :robot: emoji and a clear end indicator.
-  + Artifacts falling under this policy include this `README.md`, discussions on Zulip or other discussion boards, as well as GitHub issue and pull request discussions.
+  + Artifacts falling under this policy include this `README.md`, discussions on Zulip or other discussion boards, as well as GitHub issue and pull request descriptions and discussions.
   + This also includes comments in code, in particular the comments which explain how conflicting ground truths are resolved. Since AI can make mistakes, especially around citing its sources properly, it is particularly important that these are clearly marked, so that they can be reviewed accordingly.
   + The policy is interpreted rather permissively. The following example PR description is **permitted** under the policy:
     > The following PR adds the semantics for feature XYZ, lightly reviewed. For more information, see the following AI-generated info:
